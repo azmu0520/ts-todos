@@ -1,53 +1,41 @@
 import { useState } from "react";
 import "./App.css";
-import type { FilterType, Todo } from "./types/main";
+import type { FilterType } from "./types/main";
 import TodoInput from "./TodoInput";
 import TodoFilters from "./TodoFilters";
 import TodoList from "./TodoList";
+import { useTodos } from "./UseTodos";
 
 function App() {
-  const [todos, setTodos] = useState<Todo[]>([]);
   const [filter, setFilter] = useState<FilterType>("all");
-  const [input, setInput] = useState("");
+  const { todos, onAdd, toggleTodo, deleteTodo } = useTodos();
 
-  const addNewTask = (text: string) => {
-    if (!input?.trim()) return;
-
-    const newTodo: Todo = {
-      id: Date.now().toString(),
-      text: text,
-      completed: false,
-    };
-
-    setTodos([...todos, newTodo]);
-    setInput("");
-  };
-
-  const toggleTask = (id: string) => {
-    setTodos(
-      todos.map((todo) =>
-        todo.id == id ? { ...todo, completed: !todo.completed } : todo,
-      ),
-    );
-  };
-
-  const deleteTask = (id: string) => {
-    setTodos(todos.filter((i) => i.id !== id));
-  };
-
-  const handleFilterChange = (newFilter: FilterType) => {
-    setFilter(newFilter);
-  };
+  const filteredTodos = todos.filter((todo) => {
+    if (filter === "active") return !todo.completed;
+    if (filter === "completed") return todo.completed;
+    return true;
+  });
 
   return (
     <div className="app">
       <h1>Todo App - TypeScript Edition</h1>
 
-      <TodoInput addNewTask={addNewTask} />
+      <TodoInput addNewTask={onAdd} />
 
-      <TodoFilters currentFilter={filter} onFilterChange={handleFilterChange} />
+      <TodoFilters currentFilter={filter} onFilterChange={setFilter} />
 
-      <TodoList todos={todos} toggleTask={toggleTask} deleteTask={deleteTask} />
+      <TodoList
+        todos={filteredTodos}
+        toggleTask={toggleTodo}
+        deleteTask={deleteTodo}
+      />
+      <div style={{ textAlign: "center", marginTop: "20px", color: "#999" }}>
+        <p>
+          Total: {todos.length} | Active:{" "}
+          {todos.filter((t) => !t.completed).length} | Completed:{" "}
+          {todos.filter((t) => t.completed).length}
+        </p>
+      </div>
     </div>
   );
 }
