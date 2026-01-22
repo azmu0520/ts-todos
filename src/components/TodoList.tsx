@@ -1,13 +1,13 @@
 import TodoItem from "./TodoItem";
-import type { Todo } from "./types/main";
+import type { Todo } from "../types";
 
 interface TodoListProp {
   todos: Todo[];
-  toggleTask: (id: string) => void;
-  deleteTask: (id: string) => void;
+  toggleTodo: (id: string) => void;
+  deleteTodo: (id: string) => void;
 }
 
-function TodoList({ todos, toggleTask, deleteTask }: TodoListProp) {
+function TodoList({ todos, toggleTodo, deleteTodo }: TodoListProp) {
   if (todos.length === 0) {
     return <p style={{ textAlign: "center", color: "#999" }}>No todos yet!</p>;
   }
@@ -17,8 +17,8 @@ function TodoList({ todos, toggleTask, deleteTask }: TodoListProp) {
         <TodoItem
           key={todo.id}
           todo={todo}
-          toggleTask={toggleTask}
-          deleteTask={deleteTask}
+          toggleTodo={toggleTodo}
+          deleteTodo={deleteTodo}
         />
       ))}
     </ul>

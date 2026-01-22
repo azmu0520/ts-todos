@@ -1,9 +1,9 @@
 import { useState } from "react";
-import type { Todo } from "./types/main";
+import type { Todo } from "../types";
 
 interface TodoItemEditableProps {
   todo: Todo;
-  onToggle: (id: string) => void;
+  toggleTodo: (id: string) => void;
   onDelete: (id: string) => void;
   onEdit?: (id: string, text: string) => void;
   showControls?: boolean;
@@ -12,7 +12,7 @@ interface TodoItemEditableProps {
 
 function TodoItemEditable({
   todo,
-  onToggle,
+  toggleTodo,
   onDelete,
   onEdit,
   showControls = false,
@@ -45,7 +45,7 @@ function TodoItemEditable({
           <input
             type="checkbox"
             checked={todo.completed}
-            onChange={() => onToggle(todo.id)}
+            onChange={() => toggleTodo(todo.id)}
           />
           <span>{todo.text}</span>
 

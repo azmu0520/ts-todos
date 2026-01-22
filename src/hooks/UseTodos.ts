@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Todo } from "./types/main";
+import type { Todo } from "../types";
 
 interface useTodosReturn {
   todos: Todo[];

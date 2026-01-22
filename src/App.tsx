@@ -1,10 +1,10 @@
 import { useState } from "react";
 import "./App.css";
-import type { FilterType } from "./types/main";
-import TodoInput from "./TodoInput";
-import TodoFilters from "./TodoFilters";
-import TodoList from "./TodoList";
-import { useTodos } from "./UseTodos";
+import type { FilterType } from "./types";
+import TodoInput from "./components/TodoInput";
+import TodoFilters from "./components/TodoFilters";
+import TodoList from "./components/TodoList";
+import { useTodos } from "./hooks/UseTodos";
 
 function App() {
   const [filter, setFilter] = useState<FilterType>("all");
@@ -20,14 +20,14 @@ function App() {
     <div className="app">
       <h1>Todo App - TypeScript Edition</h1>
 
-      <TodoInput addNewTask={onAdd} />
+      <TodoInput onAdd={onAdd} />
 
       <TodoFilters currentFilter={filter} onFilterChange={setFilter} />
 
       <TodoList
         todos={filteredTodos}
-        toggleTask={toggleTodo}
-        deleteTask={deleteTodo}
+        toggleTodo={toggleTodo}
+        deleteTodo={deleteTodo}
       />
       <div style={{ textAlign: "center", marginTop: "20px", color: "#999" }}>
         <p>
