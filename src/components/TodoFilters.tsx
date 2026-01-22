@@ -1,4 +1,4 @@
-import type { FilterType } from "./types/main";
+import type { FilterType } from "../types";
 
 interface TodoFiltersProps {
   currentFilter: FilterType;

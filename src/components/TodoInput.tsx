@@ -1,10 +1,10 @@
 import { useState } from "react";
 
 interface TodoInputProp {
-  addNewTask: (text: string) => void;
+  onAdd: (text: string) => void;
 }
 
-function TodoInput({ addNewTask }: TodoInputProp) {
+function TodoInput({ onAdd }: TodoInputProp) {
   const [input, setInput] = useState("");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -12,7 +12,7 @@ function TodoInput({ addNewTask }: TodoInputProp) {
 
     if (!input.trim()) return;
 
-    addNewTask(input);
+    onAdd(input);
     setInput("");
   };
 

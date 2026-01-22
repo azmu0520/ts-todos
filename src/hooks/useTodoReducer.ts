@@ -1,5 +1,5 @@
 import { useReducer } from "react";
-import type { Todo, TodoActions } from "./types/main";
+import type { Todo, TodoActions } from "../types";
 
 interface TodoState {
   todos: Todo[];
